@@ -8,12 +8,11 @@ namespace TodoListApi.Controllers
     [ApiController]
     public class TodoController(IUnitOfWork unitOfWork) : ControllerBase
     {
-        private readonly IUnitOfWork _unitOfWork = unitOfWork;
-
         [HttpGet]
         public async Task<ActionResult<List<TodoItem>>> GetAll([FromQuery] bool? isCompleted)
         {
-            var items = await _unitOfWork.TodoList.GetAllItemsAsync();
+
+            var items = await unitOfWork.TodoList.GetAllItemsAsync();
 
             if (isCompleted.HasValue)
             {
@@ -26,7 +25,7 @@ namespace TodoListApi.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<TodoItem>> GetById(int id)
         {
-            var item = await _unitOfWork.TodoList.GetItemById(id);
+            var item = await unitOfWork.TodoList.GetItemById(id);
             if (item == null)
                 return NotFound();
             return Ok(item);
@@ -36,32 +35,38 @@ namespace TodoListApi.Controllers
         public async Task<IActionResult> Create(CreateTodoItemDto todoItem)
         {
             var newItem = new TodoItem { Title = todoItem.Title, IsCompleted = todoItem.IsCompleted };
-            await _unitOfWork.TodoList.AddAsync(newItem);
-            await _unitOfWork.CompleteAsync();
+            await unitOfWork.TodoList.AddAsync(newItem);
+            await unitOfWork.CompleteAsync();
             return CreatedAtAction(nameof(GetById), new { id = newItem.Id }, newItem);
         }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CreateTodoItemDto todoItem)
         {
-            var temTodoItem = await _unitOfWork.TodoList.GetItemById(id);
+            var temTodoItem = await unitOfWork.TodoList.GetItemById(id);
             if (temTodoItem == null)
                 return BadRequest();
             temTodoItem.Title = todoItem.Title;
             temTodoItem.IsCompleted = todoItem.IsCompleted;
-            _unitOfWork.TodoList.Update(temTodoItem);
-            await _unitOfWork.CompleteAsync();
+            unitOfWork.TodoList.Update(temTodoItem);
+            await unitOfWork.CompleteAsync();
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var isDeleted = _unitOfWork.TodoList.DeleteItem(id);
+            var isDeleted = unitOfWork.TodoList.DeleteItem(id);
             if (!isDeleted)
                 return NotFound();
-            await _unitOfWork.CompleteAsync();
+            await unitOfWork.CompleteAsync();
             return NoContent();
+        }
+
+        [HttpGet("error-test")]
+        public IActionResult TestError()
+        {
+            throw new Exception("این یک خطای آزمایشی برای تست میدل‌ور است!");
         }
     }
 }

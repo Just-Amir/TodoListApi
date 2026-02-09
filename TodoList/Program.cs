@@ -1,5 +1,6 @@
 using TodoList;
 using TodoList.UnitOfWork;
+using TodoListApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,8 @@ var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
+
+app.UseGlobalExceptionHandler();
 
 // Configure the HTTP request pipeline.
 
