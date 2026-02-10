@@ -6,19 +6,19 @@ namespace TodoList.Repository
     {
         private readonly TodoListContext _db = db;
 
-        public async Task<List<TodoItem>> GetAllItemsAsync()
+        public async Task<List<TodoItem>> GetAllItemsAsync(CancellationToken cancellationToken)
         {
-            return await _db.TodoItems.ToListAsync();
+            return await _db.TodoItems.ToListAsync(cancellationToken);
         }
 
-        public async Task<TodoItem> GetItemById(int id)
+        public async Task<TodoItem> GetItemById(int id, CancellationToken cancellationToken)
         {
-            return await _db.TodoItems.FindAsync(id);
+            return await _db.TodoItems.FindAsync(id, cancellationToken);
         }
 
-        public async Task AddAsync(TodoItem todoItem)
+        public async Task AddAsync(TodoItem todoItem, CancellationToken cancellationToken)
         {
-            await _db.TodoItems.AddAsync(todoItem);
+            await _db.TodoItems.AddAsync(todoItem, cancellationToken);
         }
 
         public bool DeleteItem(int id)

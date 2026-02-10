@@ -20,9 +20,9 @@ namespace TodoList.UnitOfWork
             _db.Dispose();
         }
 
-        public async Task<int> CompleteAsync()
+        public async Task<int> CompleteAsync(CancellationToken cancellationToken)
         {
-            return await _db.SaveChangesAsync();
+            return await _db.SaveChangesAsync(cancellationToken);
         }
     }
 }

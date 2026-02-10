@@ -7,7 +7,7 @@ namespace TodoList.UnitOfWork
 
         ITodoListRepository TodoList { get; }
 
-        Task<int> CompleteAsync();
+        Task<int> CompleteAsync(CancellationToken cancellationToken);
 
     }
 }
