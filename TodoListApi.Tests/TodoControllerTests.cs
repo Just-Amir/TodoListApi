@@ -15,7 +15,7 @@ namespace TodoListApi.Tests
             var mockItem = new TodoItem { Id = 1, Title = "test Item" };
             var mockUow = new Mock<IUnitOfWork>();
 
-            mockUow.Setup(repo => repo.TodoList.GetItemById(1, It.IsAny<CancellationToken>()))
+            mockUow.Setup(u => u.TodoList.GetItemById(1, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(mockItem);
 
             var controller = new TodoController(mockUow.Object);
